@@ -1,0 +1,34 @@
+type Client {
+  id: ID!
+  name: String
+  age: Int
+  documents: [Document]
+  relatives: [Relative]
+}
+
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
+
+
+type Query {
+  # Получение клиента по ID с возможностью выборки связанных данных
+  client(id: ID!): Client
+
+  # Получение документов клиента отдельно
+  clientDocuments(id: ID!): [Document]
+
+  # Получение родственников клиента отдельно
+  clientRelatives(id: ID!): [Relative]
+}
